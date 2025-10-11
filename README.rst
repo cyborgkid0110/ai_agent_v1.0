@@ -16,7 +16,7 @@ Setup and Deployment
 2. **Create and activate a virtual environment**::
 
    python -m venv venv
-   `source venv/bin/activate` (Linux) or `venv\Scripts\activate` (Windows)
+   ``source venv/bin/activate`` (Linux) or ``venv\Scripts\activate`` (Windows)
 
 3. **Install dependencies**::
 
