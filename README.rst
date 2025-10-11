@@ -8,17 +8,20 @@ An **AI-powered coding assistant** that can ingest documentation (PDF or web), b
 Setup and Deployment
 --------------------
 
-1. **Clone the repository**::
+1. **Clone the repository**
+::
 
    git clone https://github.com/cyborgkid0110/ai_agent_v1.0.git
    cd ai_agent_v1.0
 
-2. **Create and activate a virtual environment**::
+2. **Create and activate a virtual environment**
+::
 
    python -m venv venv
    ``source venv/bin/activate`` (Linux) or ``venv\Scripts\activate`` (Windows)
 
-3. **Install dependencies**::
+3. **Install dependencies**
+::
 
    pip install -r requirements.txt
 
