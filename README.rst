@@ -32,7 +32,12 @@ Setup and Deployment
 
    CELEBRAS_API_KEY=your_api_key_here             # create your API key at https://cloud.cerebras.ai/
    CELEBRAS_MODEL=gpt-oss-120b                    # or your preferred model
+   CEREBRAS_TOP_P=0.7
+   CEREBRAS_TEMPERATURE=0.9
+   CEREBRAS_MAX_TOKENS=8192
+   CEREBRAS_REASONING_EFFORT=medium
    USER_AGENT=ai-coding-agent/1.0
+   SYSTEM_PROMPT_FILE=system-prompt.txt
 
    The ``USER_AGENT`` variable identifies your requests when fetching documentation from the web.
 
