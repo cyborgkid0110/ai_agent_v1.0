@@ -1,7 +1,7 @@
 AI Coding Agent
 ================
 
-An **AI-powered coding assistant** that can ingest documentation (PDF or web), build a local vector knowledge base, and answer coding questions accurately using an LLM via the OpenRouter API.
+An **AI-powered coding assistant** that can ingest documentation (PDF or web), build a local vector knowledge base, and answer coding questions accurately using an LLM via the Celebras API.
 
 ---
 
@@ -27,12 +27,12 @@ Setup and Deployment
 
 4. **Configure environment variables**
 
-   Create a ``.env`` file in the project root with the following content::
+   Create a ``.env`` file in the project root with the following content
+::
 
-       OPENROUTER_API_KEY=your_api_key_here             # create your API key at https://openrouter.ai
-       OPENROUTER_BASE_URL=https://openrouter.ai/api
-       OPENROUTER_MODEL=openai/gpt-oss-20b:free         # or your preferred model
-       USER_AGENT=ai-coding-agent/1.0
+   CELEBRAS_API_KEY=your_api_key_here             # create your API key at https://cloud.cerebras.ai/
+   CELEBRAS_MODEL=gpt-oss-120b                    # or your preferred model
+   USER_AGENT=ai-coding-agent/1.0
 
    The ``USER_AGENT`` variable identifies your requests when fetching documentation from the web.
 
@@ -92,10 +92,10 @@ Persistent Memory and Storage
 Model Configuration
 -------------------
 
-The assistant uses `gpt-oss-120b` via OpenRouter by default.
+The assistant uses `gpt-oss-120b` via Celebras by default.
 You can override the model in ``.env``::
 
-   OPENROUTER_MODEL=gpt-oss-120b
+   CELEBRAS_MODEL=gpt-oss-120b
 
 ---
 

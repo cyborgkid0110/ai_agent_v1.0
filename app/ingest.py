@@ -21,7 +21,6 @@ _sbert = SentenceTransformer(EMBEDDING_MODEL)
 def embed_texts(texts: List[str]):
     return _sbert.encode(texts, show_progress_bar=False, convert_to_numpy=True).tolist()
 
-
 def ingest_pdf(path: str):
     loader = PyPDFLoader(path)
     docs = loader.load()
@@ -34,7 +33,6 @@ def ingest_pdf(path: str):
     collection.add(documents=texts, metadatas=metadatas, ids=ids, embeddings=embeddings)
     return len(texts)
 
-
 def ingest_url(url: str):
     loader = WebBaseLoader(url)
     docs = loader.load()
@@ -46,7 +44,6 @@ def ingest_url(url: str):
     metadatas = [ { 'source': url } for _ in texts ]
     collection.add(documents=texts, metadatas=metadatas, ids=ids, embeddings=embeddings)
     return len(texts)
-
 
 def list_collected():
     # return a simple inventory

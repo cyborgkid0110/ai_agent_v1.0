@@ -6,33 +6,35 @@ from llm_client import ask_system_user
 from memory import save_memory, recall_similar
 from rich.console import Console
 from rich.markdown import Markdown
-
-SYSTEM_PROMPT = (
-    "You are an assistant specialized in Python coding. Use retrieved documents as primary source. "
-    "Be concise and provide runnable code when appropriate."
-)
+from rich.align import Align
+from config import (
+    CEREBRAS_MAX_TOKENS,
+    CEREBRAS_TEMPERATURE, 
+    CEREBRAS_TOP_P, 
+    CEREBRAS_REASONING_EFFORT,
+    SYSTEM_PROMPT)
 
 console = Console()
-
 
 def cmd_ingest_pdf(path):
     n = ingest_pdf(path)
     console.print(f"[green]Ingested {n} chunks from {path}[/green]")
 
-
 def cmd_ingest_url(url):
     n = ingest_url(url)
     console.print(f"[green]Ingested {n} chunks from {url}[/green]")
 
-
 def ask_agent(query):
     retrieved = retrieve(query)
     prompt = build_prompt(SYSTEM_PROMPT, query, retrieved)
-    resp = ask_system_user(SYSTEM_PROMPT, prompt, temperature=0.0, max_tokens=1024)
-    console.print("\n[bold cyan]--- AGENT RESPONSE ---[/bold cyan]")
+    resp = ask_system_user(SYSTEM_PROMPT, prompt, 
+                           temperature=CEREBRAS_TEMPERATURE, 
+                           max_tokens=CEREBRAS_MAX_TOKENS,
+                           top_p=CEREBRAS_TOP_P,
+                           reasoning_effort=CEREBRAS_REASONING_EFFORT,)
+    console.print(Align("[bold cyan]##### AGENT RESPONSE #####[/bold cyan]", align="center"))
     console.print(Markdown(resp))
     save_memory(key=str(hash(query)), text=f"Q: {query}\nA: {resp[:1500]}")
-
 
 def show_memory(query):
     res = recall_similar(query)
